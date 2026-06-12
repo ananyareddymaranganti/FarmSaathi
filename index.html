@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bon Voyage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg">
+  <div class="bg-photo photo-1" aria-hidden="true"></div>
+  <div class="bg-photo photo-2" aria-hidden="true"></div>
+  <div class="bg-photo photo-3" aria-hidden="true"></div>
+  <div class="bg-map map-1" aria-hidden="true"></div>
+  <div class="bg-map map-2" aria-hidden="true"></div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="card">
+  <h2 class="brand-title">Bon Voyage</h2>
+  <p class="tagline">Tourist-first planner with budget control, destination comparison, maps, and personalized itinerary.</p>
+
+  <h3 class="feature-title">What You Can Do</h3>
+  <div class="feature-gallery">
+    <div class="feature-item">
+      <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80" alt="Flight booking and route planning">
+      <span>Flight Planning</span>
+      <small>Choose source and destination quickly.</small>
+    </div>
+    <div class="feature-item">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" alt="Hotel stay and room booking">
+      <span>Hotel & Rooms</span>
+      <small>Plan stays by nights and room count.</small>
+    </div>
+    <div class="feature-item">
+      <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" alt="Budget planning for travel">
+      <span>Budget Control</span>
+      <small>Set your budget and travel style.</small>
+    </div>
+    <div class="feature-item">
+      <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=80" alt="Comparing multiple travel destinations on map">
+      <span>Compare Destinations</span>
+      <small>Compare places before deciding.</small>
+    </div>
+    <div class="feature-item">
+      <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=900&q=80" alt="Google maps on mobile while travelling">
+      <span>Live Map Guidance</span>
+      <small>Open route maps for every itinerary stop.</small>
+    </div>
+    <div class="feature-item">
+      <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=900&q=80" alt="Admin managing preferences for travel platform">
+      <span>Admin Preferences</span>
+      <small>Admin can tune planner defaults and logic.</small>
+    </div>
+  </div>
+
+  <select id="role">
+    <option value="user">User</option>
+    <option value="admin">Admin</option>
+  </select>
+
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+  <p>Plan smarter trips with itinerary generation, destination comparison, and budget optimization.</p>
+
+  <button onclick="login()">Login</button>
+  <button class="secondary-btn" onclick="signup()">Create Account</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+  <div class="top-bar">
+    <h1>✈️ Plan Your Trip</h1>
+    <div id="google_translate_element"></div>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <div class="form planner-form">
+    <input id="from" list="fromList" placeholder="Current Location">
+    <datalist id="fromList">
+      <option value="Hyderabad, India"></option>
+      <option value="Bengaluru, India"></option>
+      <option value="Mumbai, India"></option>
+      <option value="Delhi, India"></option>
+      <option value="Chennai, India"></option>
+      <option value="Kolkata, India"></option>
+      <option value="Pune, India"></option>
+      <option value="Ahmedabad, India"></option>
+      <option value="Jaipur, India"></option>
+      <option value="Kochi, India"></option>
+      <option value="Dubai, UAE"></option>
+      <option value="Singapore, Singapore"></option>
+      <option value="London, UK"></option>
+      <option value="Paris, France"></option>
+      <option value="New York, USA"></option>
+      <option value="Toronto, Canada"></option>
+      <option value="Sydney, Australia"></option>
+      <option value="Tokyo, Japan"></option>
+      <option value="Bangkok, Thailand"></option>
+      <option value="Kuala Lumpur, Malaysia"></option>
+    </datalist>
+
+    <input id="destination" list="destinationList" placeholder="Destination">
+    <datalist id="destinationList">
+      <option value="Goa, India"></option>
+      <option value="Jaipur, India"></option>
+      <option value="Manali, India"></option>
+      <option value="Kashmir, India"></option>
+      <option value="Kerala, India"></option>
+      <option value="Andaman, India"></option>
+      <option value="Udaipur, India"></option>
+      <option value="Munnar, India"></option>
+      <option value="Ladakh, India"></option>
+      <option value="Darjeeling, India"></option>
+      <option value="Bali, Indonesia"></option>
+      <option value="Phuket, Thailand"></option>
+      <option value="Dubai, UAE"></option>
+      <option value="Singapore, Singapore"></option>
+      <option value="Paris, France"></option>
+      <option value="Rome, Italy"></option>
+      <option value="Zurich, Switzerland"></option>
+      <option value="Tokyo, Japan"></option>
+      <option value="Maldives"></option>
+      <option value="Istanbul, Turkey"></option>
+    </datalist>
+
+    <input id="budget" type="number" placeholder="Budget ₹">
+    <input id="nights" type="number" placeholder="No. of Nights">
+
+    <input id="adults" type="number" placeholder="Adults">
+    <input id="children" type="number" placeholder="Children">
+
+    <input id="rooms" type="number" placeholder="No. of Rooms">
+    <input id="interests" placeholder="Interests">
+
+    <select id="travelType" required>
+      <option value="" selected disabled>Select Travel Type</option>
+      <option value="luxury">Luxury</option>
+      <option value="adventure">Adventure</option>
+      <option value="family">Family</option>
+      <option value="culture">Culture</option>
+    </select>
+
+    <input id="compare" placeholder="Compare destinations (comma separated)">
+
+    <button onclick="generatePlan()">Generate Plan</button>
+  </div>
+
+  <div id="adminPanel" class="hidden admin-panel">
+    <h3>Admin Travel Preferences</h3>
+    <div class="form">
+      <input id="prefHotelMultiplier" type="number" placeholder="Hotel multiplier (e.g. 1800)">
+      <input id="prefFoodPerPerson" type="number" placeholder="Food per person/day (e.g. 700)">
+      <input id="prefActivityPerDay" type="number" placeholder="Activity/day (e.g. 900)">
+      <input id="prefHiddenSpotFocus" placeholder="Hidden spot focus (Low/Medium/High)">
+      <input id="prefTransportPriority" placeholder="Transport priority (Fast/Cheap/Comfort)">
+      <button onclick="saveAdminPreferences()">Save Preferences</button>
+    </div>
+  </div>
+
+  <div id="result"></div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement(
+      { pageLanguage: "en", autoDisplay: false },
+      "google_translate_element"
+    );
+  }
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
